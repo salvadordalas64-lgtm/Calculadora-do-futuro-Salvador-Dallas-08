@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Future Finance AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Orbitron',sans-serif;
+}
+
+body{
+
+background:#050816;
+
+background-image:
+radial-gradient(circle at top,#00ffff22,transparent 40%),
+radial-gradient(circle at bottom,#7300ff33,transparent 40%);
+
+color:white;
+
+min-height:100vh;
+
+padding:20px;
+
+}
+
+.container{
+
+max-width:450px;
+
+margin:auto;
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(15px);
+
+border-radius:25px;
+
+padding:20px;
+
+border:1px solid rgba(0,255,255,.2);
+
+box-shadow:0 0 25px cyan;
+
+}
+
+h1{
+
+text-align:center;
+
+font-size:40px;
+
+color:#00ffff;
+
+text-shadow:0 0 15px cyan;
+
+margin-bottom:25px;
+
+}
+
+.saldo{
+
+text-align:center;
+
+margin-bottom:20px;
+
+}
+
+.saldo h2{
+
+font-size:30px;
+
+}
+
+.saldo h3{
+
+font-size:45px;
+
+color:#00ff99;
+
+margin-top:10px;
+
+}
+
+input,select{
+
+width:100%;
+
+padding:15px;
+
+margin-top:12px;
+
+margin-bottom:12px;
+
+border:none;
+
+border-radius:12px;
+
+background:#081433;
+
+color:white;
+
+font-size:18px;
+
+outline:none;
+
+}
+
+button{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+border-radius:15px;
+
+font-size:20px;
+
+background:linear-gradient(45deg,#00e5ff,#0066ff);
+
+color:white;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.03);
+
+box-shadow:0 0 20px cyan;
+
+}
+
+.cards{
+
+display:flex;
+
+gap:12px;
+
+margin-top:20px;
+
+margin-bottom:20px;
+
+}
+
+.card{
+
+flex:1;
+
+padding:15px;
+
+border-radius:18px;
+
+text-align:center;
+
+}
+
+.receita{
+
+background:#003b2c;
+
+border:1px solid #00ff99;
+
+}
+
+.despesa{
+
+background:#4b0000;
+
+border:1px solid #ff4444;
+
+}
+
+.card h2{
+
+margin-top:10px;
+
+font-size:18px;
+
+}
+
+.card h3{
+
+font-size:28px;
+
+margin-top:10px;
+
+}
+
+hr{
+
+margin:25px 0;
+
+border:1px solid rgba(255,255,255,.1);
+
+}
+
+ul{
+
+list-style:none;
+
+margin-top:15px;
+
+}
+
+ul li{
+
+padding:12px;
+
+margin-bottom:10px;
+
+background:#0a1636;
+
+border-left:4px solid cyan;
+
+border-radius:10px;
+
+}
+
+#display{
+
+font-size:32px;
+
+text-align:right;
+
+}
+
+.calc{
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:10px;
+
+margin-top:15px;
+
+}
+
+.calc button{
+
+height:65px;
+
+font-size:25px;
+
+}
+
+.clear{
+
+grid-column:span 4;
+
+background:linear-gradient(45deg,#ff0000,#ff6a00);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Future Finance</h1>
+
+<div class="saldo">
+
+<h2>Saldo Atual</h2>
+
+<h3 id="saldo">0.00 Kz</h3>
+
+</div>
+</div>
+
+<input
+type="number"
+id="valor"
+placeholder="Digite um valor">
+
+<select id="tipo">
+
+<option value="receita">💰 Receita</option>
+
+<option value="despesa">💸 Despesa</option>
+
+</select>
+
+<button onclick="adicionar()">
+
+Adicionar
+
+</button>
+
+<div class="cards">
+
+<div class="card receita">
+
+<h2>Receitas</h2>
+
+<h3 id="receitas">0.00 Kz</h3>
+
+</div>
+
+<div class="card despesa">
+
+<h2>Despesas</h2>
+
+<h3 id="despesas">0.00 Kz</h3>
+
+</div>
+
+</div>
+
+<hr>
+
+<h2>Histórico Financeiro</h2>
+
+<ul id="lista"></ul>
+
+<hr>
+
+<h2>Calculadora</h2>
+
+<input
+type="text"
+id="display"
+readonly>
+
+<div class="calc">
+
+<button onclick="numero('7')">7</button>
+<button onclick="numero('8')">8</button>
+<button onclick="numero('9')">9</button>
+<button onclick="numero('/')">÷</button>
+
+<button onclick="numero('4')">4</button>
+<button onclick="numero('5')">5</button>
+<button onclick="numero('6')">6</button>
+<button onclick="numero('*')">×</button>
+
+<button onclick="numero('1')">1</button>
+<button onclick="numero('2')">2</button>
+<button onclick="numero('3')">3</button>
+<button onclick="numero('-')">−</button>
+
+<button onclick="numero('0')">0</button>
+<button onclick="numero('.')">.</button>
+<button onclick="calcular()">=</button>
+<button onclick="numero('+')">+</button>
+
+<button class="clear" onclick="limpar()">
+
+C
+
+</button>
+
+</div>
+
+<script>
+let receitas = 0;
+let despesas = 0;
+
+const saldo = document.getElementById("saldo");
+const receitasTxt = document.getElementById("receitas");
+const despesasTxt = document.getElementById("despesas");
+const lista = document.getElementById("lista");
+
+function atualizarPainel(){
+
+saldo.innerHTML=(receitas-despesas).toFixed(2)+" Kz";
+
+receitasTxt.innerHTML=receitas.toFixed(2)+" Kz";
+
+despesasTxt.innerHTML=despesas.toFixed(2)+" Kz";
+
+localStorage.setItem("receitas",receitas);
+
+localStorage.setItem("despesas",despesas);
+
+localStorage.setItem("historico",lista.innerHTML);
+
+}
+
+function adicionar(){
+
+let valor=Number(document.getElementById("valor").value);
+
+let tipo=document.getElementById("tipo").value;
+
+if(valor<=0){
+
+alert("Digite um valor válido.");
+
+return;
+
+}
+
+let item=document.createElement("li");
+
+let data=new Date();
+
+let hora=data.toLocaleTimeString();
+
+let dia=data.toLocaleDateString();
+
+if(tipo==="receita"){
+
+receitas+=valor;
+
+item.innerHTML="💰 Receita +"+valor.toFixed(2)+" Kz <br><small>"+dia+" "+hora+"</small>";
+
+item.style.borderLeft="5px solid #00ff99";
+
+}else{
+
+despesas+=valor;
+
+item.innerHTML="💸 Despesa -"+valor.toFixed(2)+" Kz <br><small>"+dia+" "+hora+"</small>";
+
+item.style.borderLeft="5px solid #ff4444";
+
+}
+
+lista.prepend(item);
+
+document.getElementById("valor").value="";
+
+atualizarPainel();
+
+}function numero(valor){
+
+document.getElementById("display").value+=valor;
+
+}
+
+function limpar(){
+
+document.getElementById("display").value="";
+
+}
+
+function calcular(){
+
+let visor=document.getElementById("display");
+
+try{
+
+visor.value=eval(visor.value);
+
+}catch{
+
+visor.value="Erro";
+
+setTimeout(()=>{
+
+visor.value="";
+
+},1500);
+
+}
+
+}
+
+window.onload=function(){
+
+receitas=Number(localStorage.getItem("receitas"))||0;
+
+despesas=Number(localStorage.getItem("despesas"))||0;
+
+lista.innerHTML=localStorage.getItem("historico")||"";
+
+atualizarPainel();
+
+document.body.style.opacity="0";
+
+setTimeout(()=>{
+
+document.body.style.transition="opacity 1.2s";
+
+document.body.style.opacity="1";
+
+},100);
+
+}
+
+setInterval(()=>{
+
+document.querySelector(".container").style.boxShadow=
+
+"0 0 "+(20+Math.random()*25)+"px cyan";
+
+},900);
+
+document.addEventListener("keydown",function(e){
+
+if(e.key==="Enter"){
+
+calcular();
+
+}
+
+});/* ===== PAINEL FUTURISTA ===== */
+
+const relogio=document.createElement("div");
+
+relogio.style.marginTop="20px";
+relogio.style.textAlign="center";
+relogio.style.color="#00ffff";
+relogio.style.fontSize="18px";
+
+document.querySelector(".container").appendChild(relogio);
+
+function atualizarRelogio(){
+
+const agora=new Date();
+
+relogio.innerHTML="🛰️ "+agora.toLocaleDateString()+" | "+agora.toLocaleTimeString();
+
+}
+
+setInterval(atualizarRelogio,1000);
+
+atualizarRelogio();
+
+/* ===== ESTATÍSTICAS ===== */
+
+const estatisticas=document.createElement("div");
+
+estatisticas.style.marginTop="20px";
+estatisticas.style.padding="15px";
+estatisticas.style.borderRadius="15px";
+estatisticas.style.background="rgba(0,255,255,.08)";
+estatisticas.style.border="1px solid rgba(0,255,255,.25)";
+
+document.querySelector(".container").appendChild(estatisticas);
+
+function atualizarEstatisticas(){
+
+let total=receitas+despesas;
+
+estatisticas.innerHTML=`
+
+<h3 style="color:#00ffff;">📊 Inteligência Financeira</h3>
+
+<p>Total movimentado: <b>${total.toFixed(2)} Kz</b></p>
+
+<p>Saldo: <b>${(receitas-despesas).toFixed(2)} Kz</b></p>
+
+<p>Receitas: <b>${receitas.toFixed(2)} Kz</b></p>
+
+<p>Despesas: <b>${despesas.toFixed(2)} Kz</b></p>
+
+`;
+
+}
+
+setInterval(atualizarEstatisticas,500);
+
+atualizarEstatisticas();
+
+/* ===== TEMA DINÂMICO ===== */
+
+setInterval(()=>{
+
+document.querySelector(".container").style.boxShadow=
+
+`0 0 ${20+Math.random()*20}px cyan`;
+
+},800);
+
+/* ===== MENSAGEM ===== */
+
+console.log("Future Finance AI iniciado com sucesso.");
